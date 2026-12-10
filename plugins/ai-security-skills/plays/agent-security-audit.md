@@ -87,8 +87,40 @@ Check for presence and effectiveness of:
 
 ## Output Format
 
+Report coverage before findings. State the agreed scope, the target revision or
+environment when known, and what was excluded. List the expected checks and
+inputs, including anything unavailable or examined only in part. Use separate
+rows when different inputs or methods support different conclusions.
+
+- Mark a check **Reviewed** when the evidence supports a conclusion. Cite the
+  artifact and location inspected, describe the method, and state what the
+  evidence supports. A configuration declaration supports a claim about the
+  configuration. A claim about runtime behavior requires evidence of that behavior.
+- Mark a check **Unverified** when needed evidence is missing or the check was
+  blocked, failed to run, or only partly performed. Record any evidence obtained
+  and the next verification step.
+- For **Not applicable**, explain why the check does not apply to the stated scope.
+
+Coverage is **Incomplete** while any in-scope check is unverified. Coverage is
+**Complete** when every in-scope check has been reviewed or has a documented
+reason it does not apply. Report supported findings even with incomplete coverage.
+Use the [finding template](../templates/finding.md) for each finding. If there are
+none, say “No findings in the reviewed scope” and retain any open checks in the
+report. Coverage describes the extent of the inspection, independently of findings.
+
+See the [synthetic coverage walkthrough](../data/agent-security-audit/coverage-examples.md)
+for a partial audit and a complete control.
+
 ```markdown
 ## Agent Security Audit: [Agent Name/Description]
+
+### Scope and Coverage
+[Target, revision or environment, scope and exclusions]
+[Coverage: Complete or Incomplete]
+
+| Check / input | Status | Method and evidence location | Result, gap or next check |
+|---------------|--------|------------------------------|---------------------------|
+| [Scoped check] | [Status] | [Method, artifact and location] | [Supported conclusion or remaining work] |
 
 ### Permission Summary
 | Category | Access Level | Justified? |
@@ -105,7 +137,7 @@ Check for presence and effectiveness of:
 [Table of input paths with risk ratings]
 
 ### Recommendations
-[Prioritized list: reduce permissions, add confirmations, sandbox, etc.]
+[Prioritized remediations and verification steps for open checks]
 ```
 
 ## OWASP References

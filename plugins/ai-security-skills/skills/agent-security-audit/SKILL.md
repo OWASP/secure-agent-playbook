@@ -24,7 +24,13 @@ Evaluate an AI agent's security posture by following the full procedure in `play
 
 ## Output
 
-Use the finding format from `templates/finding.md`. Produce a Permission Summary table, Risk Findings, Injection Surface Map, and prioritized Recommendations.
+Follow the play's output format. Begin with Scope and Coverage, including checks
+that remain unverified. Then produce the Permission Summary, Risk Findings,
+Injection Surface Map, and prioritized Recommendations. Use
+`templates/finding.md` for each supported finding.
+
+To practice applying the output format offline, use the synthetic evidence in
+`data/agent-security-audit/coverage-examples.md`.
 
 ## OWASP References
 
